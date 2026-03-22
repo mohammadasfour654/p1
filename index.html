@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- STEPPER -->
+<div class="steps">
+  <div class="step active"><div class="circle">1</div><span>نوع الحساب</span></div>
+  <div class="step"><div class="circle">2</div><span>البيانات</span></div>
+  <div class="step"><div class="circle">3</div><span>الأعمال</span></div>
+  <div class="step"><div class="circle">4</div><span>إنهاء</span></div>
+</div>
+
+<!-- STEP 1 -->
+<div id="step1" class="step-content active">
+<h3>اختر نوع الحساب</h3>
+
+<div class="options">
+  <div class="card" data-type="company">🏢<br>شركة <br><p>البحث عن طلاب ومواهب صاعدة</p></div>
+  <div class="card" data-type="student">🎓<br>طالب <br><p>البحث عن مشاريع لإنجازها</p></div>
+</div>
+<br><br>
+<label>
+  <input type="checkbox" id="agree"> أوافق على الشروط
+</label>
+<br><br>
+<p class="login-text">
+  هل لديك حساب بالفعل؟
+  <a href="login.html" class="login-link">تسجيل الدخول</a>
+</p>
+<br><br>
+<div class="buttons">
+  <button class="next" id="next1" disabled>التالي</button>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="step-content">
+<h3>البيانات الشخصية</h3>
+
+<div class="form-container" id="form2">
+
+<input type="text" placeholder="الاسم" required>
+<input type="number" placeholder="العمر" required>
+<input type="text" placeholder="التخصص" required>
+<input type="text" placeholder="المسمى الوظيفي" required>
+<input type="text" placeholder="الجامعة" required>
+<input type="text" placeholder="الرقم الجامعي" required>
+<textarea placeholder="النبذة التعريفية"></textarea>
+
+<!-- SKILLS -->
+<div class="skills-box">
+  <label>المهارات (1 - 5)</label>
+
+  <div id="skillsList"></div>
+
+  <div class="skill-input-group">
+    <input type="text" id="skillInput" placeholder="أدخل مهارة">
+    <button type="button" id="addSkill">إضافة</button>
+  </div>
+</div>
+
+<input type="tel" placeholder="رقم الهاتف" required>
+<input type="password" id="pass" placeholder="كلمة السر" required>
+<input type="password" id="confirm" placeholder="تأكيد كلمة السر" required>
+
+</div>
+<div class="buttons">
+  <button class="back" onclick="showStep(1)">رجوع</button>
+  <button class="next" id="submit2">التالي</button>
+</div>
+
+</div>
+<!-- STEP 3 -->
+<div id="step3" class="step-content">
+
+<h3>أعمالك</h3>
+<p class="sub-title">أضف أفضل ثلاثة أعمال حديثة</p>
+
+<div class="portfolio-box">
+
+  <div class="project-form">
+
+    <input type="text" id="projectTitle" placeholder="عنوان المشروع">
+
+    <textarea id="projectDesc" placeholder="وصف المشروع"></textarea>
+
+    <label>الصورة المصغرة</label>
+    <input type="file" id="thumbnail" accept="image/*">
+
+    <label>صور / ملفات المشروع (حد أقصى 10)</label>
+    <input type="file" id="files" multiple>
+
+    <input type="url" id="projectLink" placeholder="رابط المعاينة">
+
+    <input type="date" id="projectDate">
+
+    <button type="button" id="addProject">إضافة المشروع</button>
+
+  </div>
+
+  <div id="projectsList" class="projects-grid"></div>
+
+</div>
+
+<div class="confirm-box">
+  <label>
+    <input type="checkbox" id="confirmWork">
+    جميع الأعمال من تنفيذي ولدي الصلاحية لنشرها
+  </label>
+</div>
+
+<div class="buttons">
+  <button class="back" onclick="showStep(2)">رجوع</button>
+  <button class="next" id="submit3">التالي</button>
+</div>
+
+</div>
+<!-- STEP 4 -->
+<div id="step4" class="step-content">
+
+<h3>مراجعة البيانات</h3>
+<p class="sub-title">تأكد من معلوماتك قبل الإرسال</p>
+
+<div class="review-box">
+
+  <div class="review-section">
+    <h4>نوع الحساب</h4>
+    <p id="reviewType"></p>
+  </div>
+
+  <div class="review-section">
+    <h4>المهارات</h4>
+    <div id="reviewSkills" class="review-skills"></div>
+  </div>
+
+  <div class="review-section">
+    <h4>الأعمال</h4>
+    <div id="reviewProjects"></div>
+  </div>
+
+</div>
+
+<div class="buttons">
+  <button class="back" onclick="showStep(3)">رجوع</button>
+  <button class="next" id="finishBtn">إرسال</button>
+</div>
+
+</div>
+<!-- STEP 2 (COMPANY) -->
+<div id="step2-company" class="step-content">
+
+<h3>بيانات الشركة</h3>
+
+<div class="form-container" id="companyForm">
+
+<input type="text" placeholder="اسم الشركة" required>
+<input type="email" placeholder="البريد الإلكتروني" required>
+<input type="text" placeholder="اسم المالك" required>
+<input type="tel" placeholder="رقم الهاتف" required>
+<input type="password" placeholder="كلمة السر" required>
+<input type="password" placeholder=" تأكيد كلمة السر" required>
+
+
+
+</div>
+
+<div class="buttons">
+  <button class="back" onclick="showStep(1)">رجوع</button>
+  <button class="next" id="submitCompany">التالي</button>
+</div>
+
+</div>
+
+<!-- STEP 3 (COMPANY) -->
+<div id="step3-company" class="step-content">
+
+<h3>عرفنا بك</h3>
+
+<div class="form-container">
+
+<select id="source">
+  <option value="">اختر</option>
+  <option>محرك البحث</option>
+  <option>منصات التواصل الاجتماعي</option>
+  <option>مقال على الإنترنت</option>
+  <option>أخرى</option>
+</select>
+
+</div>
+
+<div class="buttons">
+  <button class="back" onclick="showStep(2)">رجوع</button>
+  <button class="next" id="finishCompany">إنهاء</button>
+</div>
+
+</div>
+<!-- SUCCESS -->
+<div id="successBox" class="success-box">
+  <div class="success-content">
+    <h2>🎉 تم التسجيل بنجاح</h2>
+    <p>تم إرسال بياناتك بنجاح، سيتم مراجعتها قريباً</p>
+  </div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
